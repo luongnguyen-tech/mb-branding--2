@@ -1005,12 +1005,6 @@ header .mb-bar-in .mb-dl svg{width:14px;height:14px}
 .fx47 .pr{font-size:calc(11 / 1489 * 100cqw)!important}
 .fx47 .c.main .pr{font-size:calc(12 / 1489 * 100cqw)!important}
 </style>
-<style id="dith54">
-/* 5.4: the interactive dither city lives in the left tile of the Figma layout; the right tile stays the static pattern */
-.mb-content .mb-dithw{position:absolute;left:calc(8 / 1489 * 100%);top:calc(11 / 794 * 100%);width:calc(724 / 1489 * 100%);height:calc(783 / 794 * 100%);overflow:hidden;border-radius:calc(16 / 724 * 100%) / calc(16 / 783 * 100%);z-index:2}
-.mb-content .mb-dithw canvas.mb-dith{left:calc(-52.7%);top:0;width:205.4%;height:100%;border-radius:0}
-.mb-dithw .mb-dith-hint{left:calc(24 / 724 * 100%);bottom:calc(22 / 783 * 100%)}
-</style>
 </head>
 <body>
 <div id="app"></div>
@@ -1116,7 +1110,7 @@ header .mb-bar-in .mb-dl svg{width:14px;height:14px}
 </g></svg>
 </sc-if>
 <sc-if value="{{p.g55}}" hint-placeholder-val="{{false}}">
-<div class="mb-dithw"><canvas class="mb-dith" role="img" aria-label="Thành phố dựng bằng ký hiệu mũi tên. Rê chuột để các mũi tên xoay theo và đổi màu"></canvas><p class="mb-dith-hint" aria-hidden="true">Rê chuột để tương tác</p></div>
+<canvas class="mb-dith" role="img" aria-label="Thành phố dựng bằng ký hiệu mũi tên. Rê chuột để các mũi tên xoay theo và đổi màu"></canvas><p class="mb-dith-hint" aria-hidden="true">Rê chuột để tương tác</p>
 </sc-if>
 <sc-if value="{{p.g12}}" hint-placeholder-val="{{false}}">
 <svg class="mb-gsvg lg lg12" viewBox="0 0 1489 794" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(-383 -236)"><defs><mask id="lg12-0" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path class="gd" pathLength="1" d="M 766 433 L 508.99 879.64" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" style="transition-delay:0.15s;transition-duration:0.80s"></path></mask><mask id="lg12-1" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path class="gd" pathLength="1" d="M 683.25 434.14 L 939.76 878.48" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" style="transition-delay:0.25s;transition-duration:0.80s"></path></mask><mask id="lg12-2" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path class="gd" pathLength="1" d="M 480 782.48 L 968.95 782.48" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" style="transition-delay:0.35s;transition-duration:0.90s"></path></mask><mask id="lg12-3" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path class="gd" pathLength="1" d="M 1553.95 433.5 L 1391.78 879.06" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" style="transition-delay:0.50s;transition-duration:0.80s"></path></mask><mask id="lg12-4" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path class="gd" pathLength="1" d="M 1478.39 433.5 L 1640.54 879" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" style="transition-delay:0.60s;transition-duration:0.80s"></path></mask></defs><path class="st" d="M884.74 782.768H805.365L716.036 537.336L626.706 782.768H564L724.37 505L884.74 782.768Z" fill="#DFE1E7"></path>
@@ -1742,7 +1736,7 @@ var Component = class extends DCLogic {
       {"ch": 5, "type": "content", "label": "5.1 Hoạ tiết", "snum": "5.1", "title": "Hoạ tiết", "body1": "Hoạ tiết được phát triển từ các cánh của biểu tượng, kết hợp với chuyển sắc của bảng phối màu để tạo nên ngôn ngữ hình ảnh đặc trưng cho Moonbase.", "img": "assets/img/5-1.webp", "alt": "Hoạ tiết hình khối trên các nền màu thương hiệu"},
       {"ch": 5, "type": "content", "label": "5.2 Áp dụng · hình ảnh", "snum": "5.2", "title": "Áp dụng hoạ tiết", "body1": "Hoạ tiết được đặt phía sau con người và kiến trúc trong ảnh, dẫn hướng ánh nhìn và gắn kết hình ảnh thực tế với nhận diện thương hiệu.", "img": "assets/img/5-2.webp", "alt": "Hoạ tiết áp dụng trên ảnh người và kiến trúc"},
       {"ch": 5, "type": "content", "label": "5.3 Áp dụng · giao diện", "snum": "5.3", "title": "Áp dụng hoạ tiết", "body1": "Hoạ tiết và màu tăng/giảm có thể kết hợp trong thẻ giá và banner thị trường, giữ số liệu luôn là trọng tâm và dễ đọc.", "img": "assets/img/5-3.svg", "gk": "53", "alt": "Mũi tên tăng giảm trên thẻ giá BTC và ETH"},
-      {"ch": 5, "type": "content", "label": "5.4 Áp dụng · dither", "snum": "5.4", "title": "Áp dụng hoạ tiết", "body1": "Ký hiệu mũi tên có thể ghép thành ảnh dither hoặc lặp thành mảng hoạ tiết; giữ nguyên hình dạng cánh, chỉ thay kích thước và độ sáng.", "img": "assets/img/5-4.webp", "alt": "Thành phố dựng bằng ký hiệu mũi tên trên nền tối và mảng hoạ tiết mũi tên lặp lại", "gk": "55"},
+      {"ch": 5, "type": "content", "label": "5.4 Áp dụng · dither", "snum": "5.4", "title": "Áp dụng hoạ tiết", "body1": "Ký hiệu mũi tên có thể ghép thành ảnh dither hoặc lặp thành mảng hoạ tiết; giữ nguyên hình dạng cánh, chỉ thay kích thước và độ sáng.", "img": "assets/img/5-5.webp", "alt": "Ảnh thành phố dựng bằng ký hiệu mũi tên", "gk": "55"},
       {"ch": 6, "type": "cover", "label": "Bìa chương", "snum": "06", "bigNum": "06", "coverTitle": "Hình ảnh và\nNhiếp ảnh"},
       {"ch": 6, "type": "content", "label": "6.1 Hình nền 3D", "snum": "6.1", "title": "Hình nền 3D", "body1": "Hình nền 3D thể hiện biểu tượng dưới dạng khối với ánh sáng và chất liệu, dùng cho banner, key visual và các chiến dịch truyền thông.", "img": "assets/img/6-1.webp", "alt": "Hình nền 3D biểu tượng thủy tinh xanh"},
       {"ch": 6, "type": "content", "label": "6.2 Hình nền thực", "snum": "6.2", "title": "Hình nền thực", "body1": "Hình nền thực dùng ảnh chụp con người và không gian thực tế, kết hợp tông màu thương hiệu để tạo cảm giác gần gũi và đáng tin cậy.", "img": "assets/img/6-2.webp", "alt": "Ảnh thực tế kèm logo Moonbase"},
