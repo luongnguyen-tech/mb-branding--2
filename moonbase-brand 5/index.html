@@ -859,11 +859,12 @@ html.side-open .mb-app.free-side .mb-sidebtn{background:rgba(31,49,65,.06);color
 .ic-c9{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 21 21%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.25%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M10.5 3.25a7.25 7.25 0 1 1-6.28 3.63%22/%3E%3Cpath d=%22M4.22 6.88 2.9 4.2M4.22 6.88l2.9-.6%22/%3E%3Cpath d=%22M10.5 6.75v4l2.5 1.6%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 21 21%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.25%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M10.5 3.25a7.25 7.25 0 1 1-6.28 3.63%22/%3E%3Cpath d=%22M4.22 6.88 2.9 4.2M4.22 6.88l2.9-.6%22/%3E%3Cpath d=%22M10.5 6.75v4l2.5 1.6%22/%3E%3C/svg%3E")}
 .mb-nav.on .ic-c9{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 21 21%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M10.5 3.25a7.25 7.25 0 1 1-6.28 3.63%22/%3E%3Cpath d=%22M4.22 6.88 2.9 4.2M4.22 6.88l2.9-.6%22/%3E%3Cpath d=%22M10.5 6.75v4l2.5 1.6%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 21 21%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M10.5 3.25a7.25 7.25 0 1 1-6.28 3.63%22/%3E%3Cpath d=%22M4.22 6.88 2.9 4.2M4.22 6.88l2.9-.6%22/%3E%3Cpath d=%22M10.5 6.75v4l2.5 1.6%22/%3E%3C/svg%3E")}
 .mb-empty.build{border:0;display:grid;grid-template-columns:1fr;gap:calc(24*var(--u));align-items:stretch;justify-content:stretch;color:#1F3141;height:calc(560*var(--u))}
-.mb-empty.build .t{border:max(1px,calc(1*var(--u))) dashed #AEB4BA;border-radius:calc(16*var(--u));padding:calc(24*var(--u));display:flex;flex-direction:column;justify-content:space-between;background:repeating-linear-gradient(135deg,transparent 0 calc(14*var(--u)),rgba(31,49,65,.035) calc(14*var(--u)) calc(28*var(--u)))}
+.mb-empty.build .t{border-radius:calc(16*var(--u));padding:calc(32*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#F4F4F4}
+.mb-empty.build .ill{width:calc(235*var(--u));height:auto;margin-bottom:calc(28*var(--u))}
 .mb-empty.build .t>div{display:flex;flex-direction:column;align-items:flex-start}
-.mb-empty.build b{font-weight:500;font-size:calc(20*var(--u));color:#131B25}
+.mb-empty.build b{font-weight:500;font-size:calc(20*var(--u));color:#131B25;margin-bottom:calc(8*var(--u))}
 .mb-empty.build span{font-size:calc(15*var(--u));line-height:1.45;color:#5A5F65}
-.mb-empty.build i{font-style:normal;align-self:flex-start;height:calc(24*var(--u));line-height:calc(24*var(--u));padding:0 calc(10*var(--u));border-radius:999px;background:#FFF3D6;color:#8A5A00;font-size:calc(13*var(--u));margin-bottom:calc(16*var(--u))}
+.mb-empty.build i{font-style:normal;align-self:center;height:calc(24*var(--u));line-height:calc(24*var(--u));padding:0 calc(10*var(--u));border-radius:999px;background:#FFF3D6;color:#8A5A00;font-size:calc(13*var(--u));margin-bottom:calc(16*var(--u))}
 </style>
 <style id="subs-scroll">
 .mb-subs.clip{scroll-behavior:auto;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}
@@ -2232,11 +2233,11 @@ var Component = class extends DCLogic {
 {
   // cover hover: the picture under the pointer goes soft and turns into digits, as in ASCII shaders shared on GitHub / CodePen
   const RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
-  const CH = '0123456789BTCEHSOLXRPVNDGUA', CELL = 7, R0 = 320;
+  const CH = '0123456789BTCEHSOLXRPVNDGUAY', CELL = 7, R0 = 320;
   // crypto tickers mixed into the digit stream
   // centre of the 3D symbol in each cover picture (share of width, height), where the ring starts
   const HUB = { 'cover-main.jpg': [.665, .31], 'cover-chapter.jpg': [.555, .405] };
-  const TOK = ['BTC', 'ETH', 'SOL', 'XRP', 'VND', 'DOGE', 'USDT', 'BNB', 'ADA', 'TON'].map(t => [...t].map(c => CH.indexOf(c)));
+  const TOK = ['USDT', 'SOL', 'BTC', 'ETH', 'VND', 'XRP', 'HYPE', 'DOGE'].map(t => [...t].map(c => CH.indexOf(c)));
   // digits are drawn from a pre-rendered sprite sheet (3 colours x 10 digits): far cheaper than fillText for thousands of cells
   const COL = ['rgb(245,250,255)', 'rgb(130,205,255)', 'rgb(110,160,255)', 'rgb(255,255,255)'], SW = 7, SH = 9; let atlas = null, adpr = 0;
   const sheet = dpr => { if (atlas && adpr === dpr) return atlas; adpr = dpr; atlas = document.createElement('canvas'); atlas.width = SW * CH.length * dpr; atlas.height = SH * COL.length * dpr;
@@ -2442,7 +2443,7 @@ var Component = class extends DCLogic {
     document.querySelectorAll('section.mb-sec').forEach(s => {
       if (!(s.getAttribute('aria-label') || '').startsWith('8.2 ')) return;
       const e = s.querySelector('.mb-empty'); if (!e || e.classList.contains('build')) return;
-      e.classList.add('build'); e.innerHTML = '<div class="t"><div><i>Đang xây dựng</i><b>Ấn phẩm in ấn</b></div><span>Các ấn phẩm in ấn khác sẽ được bổ sung ở phiên bản sau.</span></div>';
+      e.classList.add('build'); e.innerHTML = '<div class="t"><img class="ill" src="assets/img/build-gear.webp" alt="" width="705" height="713"><i>Đang xây dựng</i><b>Ấn phẩm in ấn</b><span>Các ấn phẩm in ấn khác sẽ được bổ sung ở phiên bản sau.</span></div>';
     });
     // tag the In ấn chapter in the sidebar
     document.querySelectorAll('.mb-nav').forEach(a => { if (a.querySelector('.ic-c8') && !a.querySelector('.mb-draft')) { const t = document.createElement('i'); t.className = 'mb-draft'; t.textContent = 'Đang xây dựng'; t.title = 'Đang xây dựng'; a.appendChild(t); } });
