@@ -2424,17 +2424,26 @@ var Component = class extends DCLogic {
     const el = document.createElement('video');
     el.className = 'mb-vov'; el.muted = true; el.defaultMuted = true; el.loop = true; el.playsInline = true; el.autoplay = true; el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); el.preload = 'auto'; el.setAttribute('aria-hidden', 'true');
     el.style.cssText = `left:${v.x / 1489 * 100}%;top:${v.y / 794 * 100}%;width:${v.w / 1489 * 100}%;height:${v.h / 794 * 100}%;border-radius:${16 / v.w * 100}% / ${16 / v.h * 100}%`;
-    el.innerHTML = `<source src="${v.src}.mp4" type="video/mp4"><source src="${v.src}.webm" type="video/webm">`;
     box.appendChild(el);
+    // load the file into memory first: some hosts don't answer byte-range requests, which Safari needs to stream a video
+    const ext = el.canPlayType('video/mp4; codecs="avc1.640028"') ? 'mp4' : 'webm';
+    setTimeout(() => fetch(`${v.src}.${ext}`).then(r => { if (!r.ok) throw 0; return r.blob(); })
+      .then(b => { el.src = URL.createObjectURL(new Blob([b], { type: `video/${ext}` })); el.addEventListener('error', () => { if (el.src.startsWith('blob:')) { el.src = `${v.src}.${ext}`; el.load(); go(); } }, { once: true }); })
+      .catch(() => { el.src = `${v.src}.${ext}`; })
+      .then(() => { el.load(); go(); }), 0);
     // these are content (like a GIF), so they autoplay even with reduced motion; retry until the browser allows it
     let vis = false; const go = () => { if (vis && el.paused) el.play().catch(() => {}); };
     new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; if (vis) go(); else el.pause(); }), { threshold: 0.3 }).observe(sec);
-    el.addEventListener('canplay', go); el.addEventListener('pause', () => setTimeout(go, 300)); el.addEventListener('transitionend', go);
+    el.addEventListener('canplay', go); el.addEventListener('loadeddata', go); el.addEventListener('pause', () => setTimeout(go, 300)); el.addEventListener('transitionend', go);
+    setInterval(go, 1500);
     new MutationObserver(() => { if (sec.classList.contains('on')) { vis = true; setTimeout(go, 50); setTimeout(go, 900); } }).observe(sec, { attributes: true, attributeFilter: ['class'] });
     ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(t => addEventListener(t, go, { passive: true }));
     document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
   });
   put(); setTimeout(put, 800); setTimeout(put, 2000);
+  const mem = () => document.querySelectorAll('video.mb-vid').forEach(v => { const s = v.getAttribute('src'); if (!s || s.startsWith('blob:') || v.__mem) return; v.__mem = 1;
+    fetch(s).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { v.src = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); v.addEventListener('error', () => { if (v.src.startsWith('blob:')) { v.src = s; v.load(); } }, { once: true }); v.load(); if (v.closest('.mb-sec.on')) v.play().catch(() => {}); }).catch(() => {}); });
+  mem(); setTimeout(mem, 800); setTimeout(mem, 2000);
 }
 </script>
 <script id="build-js">
@@ -2499,7 +2508,7 @@ var Component = class extends DCLogic {
     const tok = (show.tok = (show.tok || 0) + 1);
     if (vid && (it.n === 1 || it.i === 0)) {
       st.innerHTML = '';
-      const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.innerHTML = vid.innerHTML; st.appendChild(v); v.play().catch(() => {});
+      const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.src = vid.currentSrc || vid.src; st.appendChild(v); v.play().catch(() => {});
       return;
     }
     const url = await crop(img, it.r); if (tok !== show.tok) return;
