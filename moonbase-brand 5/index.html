@@ -2554,6 +2554,7 @@ var Component = class extends DCLogic {
 }
 </script>
 <style id="i18n-css">
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 @media (max-width:600px){html.en .mb-right:has(.mb-cwrap)::after{content:"\2190  Swipe to see details  \2192"}}
 .mb-head{position:relative}
 .mb-note{position:absolute;right:0;bottom:calc(24*var(--u));max-width:calc(560*var(--u));margin:0;box-sizing:border-box;padding:calc(10*var(--u)) calc(14*var(--u));border:max(1px,calc(1*var(--u))) solid rgba(31,49,65,.14);border-radius:calc(10*var(--u));font-size:max(11px,calc(13*var(--u)));line-height:1.45;color:#5A5F65;background:#FCFCFC;text-wrap:pretty}
@@ -2570,6 +2571,10 @@ var Component = class extends DCLogic {
 .mb-bar.dark .mb-lang button:hover{color:#FFFFFF}
 .mb-bar.dark .mb-lang button[aria-pressed="true"]{background:rgba(255,255,255,.92);color:#011444;box-shadow:none}
 .mb-hr .mb-lang{margin-right:-8px}
+/* large screens (25" 2560px and up): the page scales with the screen, so the top bar and footer scale with it */
+@media (min-width:2200px) and (min-height:1290px){.mb-bar .mb-logo,.mb-bar .mb-hr{zoom:1.15}.mb-meta{font-size:12.5px;line-height:16px}}
+@media (min-width:2450px) and (min-height:1430px){.mb-bar .mb-logo,.mb-bar .mb-hr{zoom:1.25}.mb-meta{font-size:14px;line-height:18px}}
+@media (min-width:2850px) and (min-height:1660px){.mb-bar .mb-logo,.mb-bar .mb-hr{zoom:1.5}.mb-meta{font-size:16px;line-height:20px}}
 .dlh .dlm{width:54px;height:28px;padding:2px;gap:2px;grid-template-columns:24px 24px;border-radius:6px;background:rgba(31,49,65,.06)}
 .dlh .dlm i{top:2px;bottom:2px;left:2px;width:24px;border-radius:4px;box-shadow:0 1px 2px rgba(19,27,37,.12),0 0 0 1px rgba(31,49,65,.06)}
 html.dl-dark .dlh .dlm i{transform:translateX(26px)}
@@ -2636,7 +2641,11 @@ html.dl-dark .dlh .dlm i{transform:translateX(26px)}
     let n; while ((n = w.nextNode())) n.nodeType === 3 ? doText(n) : doEl(n);
   };
   const PDF = { vi: ['assets/Moonbase-Bo-nhan-dien-thuong-hieu.pdf', 'Moonbase-Bo-nhan-dien-thuong-hieu-12-2026.pdf'], en: ['assets/Moonbase-Brand-Identity-Guidelines.pdf', 'Moonbase-Brand-Identity-Guidelines-12-2026.pdf'] };
+  // diagrams whose labels are baked into the picture have an English export
+  const IMG = {'assets/img/1-2.svg': 'assets/img/1-2-en.webp', 'assets/img/1-3.svg': 'assets/img/1-3-en.webp', 'assets/img/1-4.svg': 'assets/img/1-4-en.webp', 'assets/img/2-1.svg': 'assets/img/2-1-en.webp', 'assets/img/2-4.svg': 'assets/img/2-4-en.webp', 'assets/img/4-8.webp': 'assets/img/4-8-en.webp', 'assets/img/6-4d.webp': 'assets/img/6-4-en.webp', 'assets/img/6-5c.webp': 'assets/img/6-5-en.webp'};
+  const swapImgs = () => document.querySelectorAll('img').forEach(i => { const s = i.getAttribute('src'); const o = i.dataset.vi || s; if (!IMG[o]) return; if (!i.dataset.vi) i.dataset.vi = o; const w = lang === 'en' ? IMG[o] : o; if (s !== w) i.setAttribute('src', w); });
   const extras = () => {
+    swapImgs();
     if (document.documentElement.lang !== lang) document.documentElement.lang = lang; document.documentElement.classList.toggle('en', lang === 'en');
     document.querySelectorAll('a.dlpdf').forEach(a => { if (a.getAttribute('href') !== PDF[lang][0]) { a.setAttribute('href', PDF[lang][0]); a.setAttribute('download', PDF[lang][1]); } });
     const put = (el, k, v) => { if (el.getAttribute(k) !== v) el.setAttribute(k, v); };
