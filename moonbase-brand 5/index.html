@@ -1693,6 +1693,11 @@ var Component = class extends DCLogic {
         if (root.classList.contains('dl-open') && !t.closest('.mb-dlp')) setOpen(false);
       });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('dl-open')) setOpen(false); });
+      // scrolling the page closes the panel; scrolling inside the panel does not
+      var shut = function (e) { if (!root.classList.contains('dl-open')) return; var t = e.target; if (t && t.closest && t.closest('.mb-dlp')) return; setOpen(false); };
+      document.addEventListener('wheel', shut, { passive: true, capture: true });
+      document.addEventListener('touchmove', shut, { passive: true, capture: true });
+      document.addEventListener('scroll', function (e) { var t = e.target; if (t === document || (t && t.classList && t.classList.contains('mb-scroller'))) shut(e); }, { passive: true, capture: true });
     } catch (e) {}
   }
   renderVals() {
@@ -1918,7 +1923,13 @@ var Component = class extends DCLogic {
     var vals = comp.renderVals();
     root.setAttribute('class', vals.appCls);
     if (!prev || prev.menu !== comp.state.menu || prev.cur !== comp.state.cur) {
-      var h = render(headTpl, vals)[0]; header.replaceWith(h); header = h;
+      // keep the header in place: replacing it made the buttons flash and reset the open download panel
+      if (!prev) { var h = render(headTpl, vals)[0]; header.replaceWith(h); header = h; }
+      else {
+        header.setAttribute('class', vals.barCls);
+        var cn = header.querySelector('.mb-cnt'); if (cn && cn.textContent !== vals.cnt) cn.textContent = vals.cnt;
+        var mb = header.querySelector('.mb-menu-btn'); if (mb) { mb.setAttribute('aria-expanded', vals.menuExp); var pa = mb.querySelector('path'); if (pa) pa.setAttribute('d', vals.menuIcon); }
+      }
       var mn = render(menuTpl, vals)[0]; menuEl.replaceWith(mn); menuEl = mn;
     } else header.setAttribute('class', vals.barCls);
     vals.pages.forEach(function (p, i) { if (sections[i]) sections[i].setAttribute('class', p.secCls); });
@@ -2637,7 +2648,7 @@ html.dl-dark .dlh .dlm i{transform:translateX(26px)}
     if (m.type === 'characterData') doText(m.target);
     else if (m.type === 'attributes') { if (ATTR.includes(m.attributeName)) doEl(m.target); }
     else m.addedNodes.forEach(walk);
-  } if (!extras.q) { extras.q = 1; requestAnimationFrame(() => { extras.q = 0; extras(); }); } });
+  } extras(); });
   const set = l => { if (l === lang) return; lang = l; try { localStorage.setItem('mb-lang', l); } catch (e) {} walk(document.body); extras(); dispatchEvent(new CustomEvent('mb-lang', { detail: l })); };
   window.__mbLang = () => lang; window.__mbSetLang = set;
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-lang],.mb-langm'); if (!b) return; e.preventDefault(); set(b.dataset.lang || (lang === 'en' ? 'vi' : 'en')); });
